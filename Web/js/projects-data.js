@@ -182,10 +182,10 @@ window.LUMINA_PROJECTS = [
   "summary": "Mochilas personalizables para Bedrock: tíñelas de colores, mejora su capacidad de cuero a netherite y llévalas a la espalda de tu personaje.",
   "summaryEn": "A simple and customizable backpack addon for Minecraft Bedrock, featuring dyeable backpacks, inventory upgrades, and a backpack attachment for your character!",
   "icon": "assets/projects/backpack-essentials/c87b22bbc2.png",
-  "banner": "assets/projects/backpack-essentials/100818eda6.png",
+  "banner": "assets/projects/backpack-essentials/cb166135bd.png",
   "gallery": [
-   "assets/projects/backpack-essentials/100818eda6.png",
-   "assets/projects/backpack-essentials/cb166135bd.png"
+   "assets/projects/backpack-essentials/cb166135bd.png",
+   "assets/projects/backpack-essentials/100818eda6.png"
   ],
   "screenshots": [
    "assets/projects/backpack-essentials/351a786e18.png"
