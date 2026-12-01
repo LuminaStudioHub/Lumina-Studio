@@ -131,7 +131,7 @@ window.LUMINA_PROJECTS = [
  {
   "slug": "way-better-waystones",
   "name": "Way Better Waystones",
-  "cfTitle": "BETTER WAY WAYSTONES [ ACHIEVEMENT FRIENDLY - GTA V ZOOM ]",
+  "cfTitle": "WAY BETTER WAYSTONES [ ACHIEVEMENT FRIENDLY - GTA V ZOOM ]",
   "type": "addon",
   "tags": [
    "utilidad",
@@ -149,8 +149,8 @@ window.LUMINA_PROJECTS = [
    "ot4NVf8cF2I",
    "TyhexGBckHM"
   ],
-  "updated": "Nov 25, 2026",
-  "version": "1.1",
+  "updated": "Dec 1, 2026",
+  "version": "1.2",
   "gameVersions": [
    "26.60",
    "26.50",
@@ -158,17 +158,61 @@ window.LUMINA_PROJECTS = [
    "26.30",
    "26.20"
   ],
-  "downloads": "1.3K",
+  "downloads": "1.4K",
   "curseforge": "https://www.curseforge.com/minecraft-bedrock/addons/better-way-waystones-gta-v-animation",
   "files": [
    {
-    "src": "downloads/Way-Better-Waystones-V1.1.mcaddon",
+    "src": "downloads/Way-Better-Waystones-V1.2.mcaddon",
     "label": "Paquete de comportamiento + recursos",
     "kind": "MCADDON",
-    "sourceName": "Way-Better-Waystones-V1.1.mcaddon"
+    "sourceName": "Way-Better-Waystones.mcaddon"
    }
   ],
   "descriptionHtml": "<div><p><img src=\"assets/projects/gravestone-galore/9b93cee9e4.png\" loading=\"lazy\" alt=\"\"></p><hr></div><div><div><div><h1><strong>🔧 About the Addon </strong></h1><h2>Waystones adds fast-travel waystones and warp plates to Minecraft Bedrock survival! Craft and place double-block Waystones, customize them with names, descriptions, name colors, icons, and public or private visibility, and teleport across your world with a GTA V character-switch-style camera animation when traveling from one Waystone to another (not on Warp Plates). Tune Warp Plates with an Attuned Shard for quick floor-based travel, and craft your gear using familiar Waystones recipes with Warped Dust and Warp Stone. Perfect for survival worlds, exploration, and SMP servers! 🪨✨</h2><hr><h1><strong>⚡ Quick Overview &amp; Features</strong></h1><h2><strong>🪨 Waystone </strong></h2><h3>A double-block fast-travel landmark you can customize and teleport between.</h3><ul><li>Placed with Andesite Waystone Item as a synchronized two-block structure (<code>andesite_waystone_bottom</code> + <code>andesite_waystone_top</code>)</li><li>Breaking either half cleanly removes both halves</li><li>Opens a customization menu on placement and interaction: custom name, optional description, name color, public or private visibility, and icon selection</li><li>Traveling from one Waystone to another plays a GTA V campaign character-switch-style teleportation animation</li><li>Craftable using the classic recipe with a Warp Stone</li></ul><p><div class=\"yt-lite\" data-yt=\"ot4NVf8cF2I\"></div></p><hr><h2><strong>🟩 Warp Plate </strong></h2><h3>A floor-based teleportation pad linked to a specific destination.</h3><ul><li>Attuned using an Attuned Shard to set its target destination</li><li>Activates when stepped on to teleport you to its tuned destination (without the Waystone-to-Waystone GTA V camera animation)</li><li>Craftable using the classic recipe with Warped Dust</li></ul><p><div class=\"yt-lite\" data-yt=\"TyhexGBckHM\"></div></p><hr><h2><strong>🔮 Key Items &amp; Materials </strong></h2><h3>Materials and items used for crafting and attuning your travel network.</h3><ul><li>Warped Dust: used in the crafting recipe for the Warp Plate</li><li>Warp Stone: used in the crafting recipe for the Waystone</li><li>Attuned Shard: used to attune/link a Warp Plate to its destination</li></ul><hr><h1><strong>🧩 Crafting Recipes</strong></h1><h1>🪨 Waystone:</h1><p><img src=\"assets/projects/way-better-waystones/d11db1d4c4.png\" loading=\"lazy\" alt=\"\"></p><h1>🟩 Warp Plate:&nbsp;</h1><p><img src=\"assets/projects/way-better-waystones/d5683f28f2.png\" loading=\"lazy\" alt=\"\"></p><h1>🔮 Warp Stone, Attuned Shard &amp; Warp Dust:</h1><p><img src=\"assets/projects/way-better-waystones/1e27ee2a9d.png\" loading=\"lazy\" alt=\"\"></p><p><img src=\"assets/projects/way-better-waystones/dd375bf746.png\" loading=\"lazy\" alt=\"\"></p><p><img src=\"assets/projects/way-better-waystones/d2871ff28a.png\" loading=\"lazy\" alt=\"\"></p><h1>📙 Waystones Guidebook:</h1><p><img src=\"assets/projects/way-better-waystones/eca657866c.png\" loading=\"lazy\" alt=\"\"></p></div></div></div>"
+ },
+ {
+  "slug": "backpack-essentials",
+  "name": "Backpack Essentials",
+  "cfTitle": "Backpack Essentials [ ACHIEVEMENT FRIENDLY ]",
+  "type": "addon",
+  "tags": [
+   "utilidad",
+   "supervivencia"
+  ],
+  "summary": "Mochilas personalizables para Bedrock: tíñelas de colores, mejora su capacidad de cuero a netherite y llévalas a la espalda de tu personaje.",
+  "summaryEn": "A simple and customizable backpack addon for Minecraft Bedrock, featuring dyeable backpacks, inventory upgrades, and a backpack attachment for your character!",
+  "icon": "assets/projects/backpack-essentials/c87b22bbc2.png",
+  "banner": "assets/projects/backpack-essentials/100818eda6.png",
+  "gallery": [
+   "assets/projects/backpack-essentials/100818eda6.png",
+   "assets/projects/backpack-essentials/cb166135bd.png"
+  ],
+  "screenshots": [
+   "assets/projects/backpack-essentials/351a786e18.png"
+  ],
+  "videos": [
+   "6rgLWN9EirY",
+   "IDfT1JCZLlA"
+  ],
+  "updated": "Dec 1, 2026",
+  "version": "1.2",
+  "gameVersions": [
+   "26.60",
+   "26.50",
+   "26.40",
+   "26.30"
+  ],
+  "downloads": "119",
+  "curseforge": "https://www.curseforge.com/minecraft-bedrock/addons/backpack-essentials-achievement-friendly",
+  "files": [
+   {
+    "src": "downloads/Backpack-Essentials-V1.2.mcaddon",
+    "label": "Paquete de comportamiento + recursos",
+    "kind": "MCADDON",
+    "sourceName": "Backpack-Essentials.mcaddon"
+   }
+  ],
+  "descriptionHtml": "<p><img src=\"assets/projects/gravestone-galore/9b93cee9e4.png\" loading=\"lazy\" alt=\"\"></p><hr><h1><strong>🔧 About the Addon</strong></h1><h2>Backpack Essentials is a simple and customizable backpack addon for Minecraft Bedrock, designed to give players more storage space while keeping things simple and immersive. 🎒</h2><h2>Carry your belongings, customize your backpack with different colors, and upgrade its storage capacity as you progress through your adventure!</h2><hr><h1><strong>⚡ Quick Overview &amp; Features</strong></h1><h2><strong>🎒Backpack</strong></h2><h3>The new block for storing your items</h3><ul><li><strong>Dyeable Backpacks:</strong> Customize your backpack with different colors to match your style.</li><li><strong>Inventory Upgrades:</strong> Upgrade your backpack using different materials, from leather to netherite, to unlock additional storage space.</li><li><strong>Individual Storage:</strong> Each backpack has its own inventory, allowing you to store your items independently.</li><li><strong>Backpack Configuration:</strong> Manage your backpack's settings, including access permissions and its appearance on your back.</li></ul><p><div class=\"yt-lite\" data-yt=\"6rgLWN9EirY\"></div></p><h1><strong>🌟NEW 11 CUSTOM MODELS: </strong></h1><p><img src=\"assets/projects/backpack-essentials/351a786e18.png\" loading=\"lazy\" alt=\"\"></p><hr><h2><strong>🎒Backpack Attachment</strong></h2><h3>Your backpack automatically appears on your character's back when carried in your inventory.</h3><p><div class=\"yt-lite\" data-yt=\"IDfT1JCZLlA\"></div></p><hr><h1><strong>🧩 Crafting Recipes</strong></h1><h1>🎒Backpack:</h1><p><img src=\"assets/projects/backpack-essentials/fbf447e63e.png\" loading=\"lazy\" alt=\"\"></p><h1>⬆️Upgrade Template:&nbsp;</h1><p><img src=\"assets/projects/backpack-essentials/418b9894f8.png\" loading=\"lazy\" alt=\"\"></p><h1>⬆️Leather, Iron, Gold, Diamond and Netherite Upgrade:</h1><p><img src=\"assets/projects/backpack-essentials/b6a1cab5f2.png\" loading=\"lazy\" alt=\"\"></p><p><img src=\"assets/projects/backpack-essentials/8faaddf7e7.png\" loading=\"lazy\" alt=\"\"></p><p><img src=\"assets/projects/backpack-essentials/004a291452.png\" loading=\"lazy\" alt=\"\"></p><p><img src=\"assets/projects/backpack-essentials/a2a483c444.png\" loading=\"lazy\" alt=\"\"></p><p><img src=\"assets/projects/backpack-essentials/6f25e9772a.png\" loading=\"lazy\" alt=\"\"></p>"
  },
  {
   "slug": "practical-tools",

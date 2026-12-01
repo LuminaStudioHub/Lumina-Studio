@@ -4,9 +4,9 @@
 
     /* ==================== Configuración ==================== */
     const SITE = {
-        // Cifras del perfil de CurseForge (actualizadas el 30/11/2026)
+        // Cifras del perfil de CurseForge (actualizadas el 01/12/2026)
         totalDownloads: "298K+",
-        publishedProjects: 27,
+        publishedProjects: 28,
         followers: 44,
         // Opcional: clave de https://web3forms.com para que el formulario envíe el correo directamente
         // sin abrir la app de correo del visitante. Déjalo vacío para usar el modo "mailto".
