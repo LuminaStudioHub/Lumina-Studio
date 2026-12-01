@@ -331,6 +331,129 @@
             </div>`;
     }
 
+    /* ---------- Páginas legales ---------- */
+    const LEGAL_UPDATED = "1 de diciembre de 2026";
+    const contactBtn = (label = "formulario de contacto") => `<button class="cc__link" data-open="contact" data-sound="none">${label}</button>`;
+
+    function viewPrivacy() {
+        app.innerHTML = `
+            <div class="page--narrow" style="margin:0 auto">
+                <section class="section">${sectionHead("Política de privacidad")}
+                    <article class="panel legal">
+                        <span class="legal__updated">Última actualización: ${LEGAL_UPDATED}</span>
+                        <p>En Lumina Studio respeto tu privacidad. Esta página explica qué datos se tratan cuando visitas esta web, para qué y qué derechos tienes, conforme al Reglamento General de Protección de Datos (RGPD) y a la ley francesa «Informatique et Libertés».</p>
+
+                        <h2>Responsable</h2>
+                        <p>Esta web es un proyecto personal y sin ánimo de lucro de <b>Nicolás (NicDeLas)</b>, residente en Francia. Puedes escribirme en cualquier momento a través del ${contactBtn()}.</p>
+
+                        <h2>Qué datos se tratan</h2>
+                        <ul>
+                            <li><b>Estadísticas de visitas (solo si aceptas).</b> Con tu permiso uso Google Analytics para saber cuántas personas visitan la web, qué páginas y proyectos ven, desde qué país aproximado, con qué tipo de dispositivo y desde qué sitio llegan. No sirve para identificarte personalmente, no se usa para publicidad y Google Analytics no guarda tu dirección IP completa.</li>
+                            <li><b>Datos técnicos del alojamiento.</b> La web está alojada en GitHub Pages (GitHub, Inc.). Como cualquier servidor, GitHub puede registrar tu dirección IP y datos técnicos de la conexión por motivos de seguridad y funcionamiento. Más información en la <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">declaración de privacidad de GitHub</a>.</li>
+                            <li><b>Mensajes de contacto.</b> El formulario de contacto abre tu propia aplicación de correo; esta web no guarda lo que escribes. Si me envías un correo, usaré tu nombre, tu dirección y tu mensaje solo para responderte, y lo borraré cuando ya no haga falta.</li>
+                            <li><b>Vídeos de YouTube.</b> Las miniaturas de los vídeos se cargan desde los servidores de YouTube (Google), lo que le comunica tu dirección IP. El reproductor solo se carga cuando pulsas el vídeo, y en el modo de privacidad mejorada de YouTube (youtube-nocookie.com).</li>
+                        </ul>
+
+                        <h2>Base legal</h2>
+                        <ul>
+                            <li>Estadísticas: tu <b>consentimiento</b> (art. 6.1.a RGPD), que puedes retirar cuando quieras.</li>
+                            <li>Alojamiento, seguridad y vídeos: el <b>interés legítimo</b> de ofrecer una web que funcione y sea segura (art. 6.1.f RGPD).</li>
+                            <li>Contacto: tu <b>petición</b> al escribirme (art. 6.1.b RGPD).</li>
+                        </ul>
+
+                        <h2>Cookies y almacenamiento local</h2>
+                        <p>Solo se instalan cookies de estadísticas si las aceptas en el aviso. Rechazarlas es tan fácil como aceptarlas y no te impide usar la web.</p>
+                        <table>
+                            <thead><tr><th>Nombre</th><th>Tipo</th><th>Para qué sirve</th><th>Duración</th></tr></thead>
+                            <tbody>
+                                <tr><td>lumina.consent</td><td>Necesaria (almacenamiento local)</td><td>Recordar si aceptaste o rechazaste las cookies.</td><td>6 meses</td></tr>
+                                <tr><td>lumina.theme, lumina.sound, lumina.volume</td><td>Necesaria (almacenamiento local)</td><td>Recordar el tema del cielo y tus ajustes de sonido.</td><td>Hasta que borres los datos del navegador</td></tr>
+                                <tr><td>_ga</td><td>Estadísticas (Google Analytics)</td><td>Distinguir visitantes de forma anónima.</td><td>13 meses</td></tr>
+                                <tr><td>_ga_HN7CY300X0</td><td>Estadísticas (Google Analytics)</td><td>Mantener el estado de la visita.</td><td>13 meses</td></tr>
+                            </tbody>
+                        </table>
+                        <p>Puedes cambiar tu elección en cualquier momento desde el enlace <button class="cc__link" data-cookies data-sound="none">Cookies</button> del pie de página. Si retiras tu consentimiento, las cookies de Google Analytics se borran.</p>
+
+                        <h2>Quién recibe los datos</h2>
+                        <p>No vendo ni comparto tus datos con nadie. Solo los tratan los proveedores técnicos necesarios: <b>Google Ireland Ltd.</b> (Google Analytics y YouTube) y <b>GitHub, Inc.</b> (alojamiento). Algunos datos pueden transferirse a Estados Unidos; ambas empresas están adheridas al Marco de Privacidad de Datos UE-EE. UU. y aplican las cláusulas contractuales tipo de la Comisión Europea.</p>
+
+                        <h2>Cuánto tiempo se conservan</h2>
+                        <p>Los datos detallados de Google Analytics se conservan 2 meses y después se borran automáticamente; solo quedan estadísticas agregadas (por ejemplo, el número total de visitas de un mes). Las cookies de estadísticas caducan a los 13 meses. Los correos se conservan solo el tiempo necesario para responderte.</p>
+
+                        <h2>Tus derechos</h2>
+                        <p>Puedes pedir el acceso, la rectificación o la supresión de tus datos, oponerte a su tratamiento, limitarlo, solicitar su portabilidad y retirar tu consentimiento cuando quieras. Para ello, escríbeme a través del ${contactBtn()}. Si crees que no he respetado tus derechos, puedes presentar una reclamación ante la <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener">CNIL</a> (Francia) o ante la autoridad de protección de datos de tu país.</p>
+
+                        <h2>Menores</h2>
+                        <p>La web no pide ningún dato para descargar contenido. Si tienes menos de 15 años, pide a tu madre, padre o tutor que te ayude a decidir sobre las cookies de estadísticas.</p>
+
+                        <h2>Cambios en esta política</h2>
+                        <p>Si cambio algo importante, actualizaré esta página y la fecha de arriba.</p>
+
+                        <div class="legal__actions">
+                            <button class="btn btn--green" data-cookies data-sound="none">GESTIONAR COOKIES</button>
+                            <a class="btn btn--dark" href="#/condiciones">Condiciones de uso</a>
+                        </div>
+                    </article>
+                </section>
+            </div>`;
+    }
+
+    function viewTerms() {
+        app.innerHTML = `
+            <div class="page--narrow" style="margin:0 auto">
+                <section class="section">${sectionHead("Condiciones de uso")}
+                    <article class="panel legal">
+                        <span class="legal__updated">Última actualización: ${LEGAL_UPDATED}</span>
+                        <p>Al usar esta web y descargar su contenido aceptas estas condiciones. Si no estás de acuerdo con ellas, por favor no uses la web.</p>
+
+                        <h2>Quién soy</h2>
+                        <p>Lumina Studio es el proyecto personal de <b>Nicolás (NicDeLas)</b>, residente en Francia. Puedes contactarme a través del ${contactBtn()}. La web está alojada por GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, Estados Unidos.</p>
+
+                        <h2>Contenido no oficial de Minecraft</h2>
+                        <p>Esta web y su contenido no son productos oficiales de Minecraft, ni están aprobados por Mojang o Microsoft ni asociados con ellos. «Minecraft» es una marca de Mojang Synergies AB. Para usar los add-ons, texturas y mapas necesitas una copia legal de Minecraft Bedrock Edition y debes respetar el <a href="https://www.minecraft.net/es-es/eula" target="_blank" rel="noopener">CLUF de Minecraft</a> y las normas de uso de Mojang.</p>
+
+                        <h2>Descargas gratuitas</h2>
+                        <p>Todo el contenido es gratuito. Puedes descargarlo y usarlo en tus mundos y partidas, también en servidores y partidas multijugador.</p>
+
+                        <h2>Lo que puedes hacer</h2>
+                        <ul>
+                            <li>Jugar con el contenido, solo o con amigos, y en tus servidores.</li>
+                            <li>Hacer vídeos, directos, reseñas o capturas, mencionándome como autor (NicDeLas).</li>
+                            <li>Compartir el enlace a esta web o a la página del proyecto en CurseForge.</li>
+                        </ul>
+
+                        <h2>Lo que no puedes hacer</h2>
+                        <ul>
+                            <li>Volver a subir los archivos a otras webs, apps o servicios, ni compartir enlaces de descarga directa a ellos (comparte el enlace a esta página).</li>
+                            <li>Vender el contenido, ponerlo detrás de un pago o de acortadores de enlaces con publicidad.</li>
+                            <li>Publicar el contenido, o versiones modificadas de él, como si fuera tuyo.</li>
+                            <li>Publicar versiones modificadas sin mi permiso. Si quieres hacer algo con mi contenido, escríbeme y lo hablamos.</li>
+                        </ul>
+
+                        <h2>Propiedad intelectual</h2>
+                        <p>Los add-ons, texturas, mapas, imágenes y textos de esta web son obra mía, salvo que se indique lo contrario. <b>ChocoCraft Reworked</b> es una actualización del add-on original de su creador, a quien corresponde el mérito, como se indica en su página. Los estilos de la interfaz se basan en OreUI (licencia MIT) y las fuentes son de estilo Minecraft.</p>
+
+                        <h2>Sin garantías</h2>
+                        <p>Hago lo posible para que todo funcione bien, pero el contenido se ofrece «tal cual»: puede contener errores o dejar de funcionar con nuevas versiones del juego. <b>Haz siempre una copia de seguridad de tus mundos</b> antes de instalar un add-on. En la medida en que lo permita la ley, no me hago responsable de pérdidas de datos, mundos dañados u otros problemas derivados del uso del contenido.</p>
+
+                        <h2>Enlaces externos</h2>
+                        <p>La web enlaza a otros sitios (CurseForge, YouTube, MCPEDL, Planet Minecraft, ModBay, Discord…). No controlo esos sitios ni su contenido, y se rigen por sus propias condiciones y políticas de privacidad.</p>
+
+                        <h2>Privacidad</h2>
+                        <p>Cómo se tratan tus datos y las cookies se explica en la <a href="#/privacidad">Política de privacidad</a>.</p>
+
+                        <h2>Cambios y ley aplicable</h2>
+                        <p>Puedo actualizar estas condiciones; la versión vigente es siempre la publicada en esta página. Se rigen por la ley francesa, sin perjuicio de los derechos que te reconozca la ley de tu país como consumidor.</p>
+
+                        <div class="legal__actions">
+                            <a class="btn btn--dark" href="#/privacidad">Política de privacidad</a>
+                            <button class="btn btn--dark" data-open="contact" data-sound="none">Contacto</button>
+                        </div>
+                    </article>
+                </section>
+            </div>`;
+    }
+
     function viewNotFound() {
         app.innerHTML = `<div class="panel empty" style="padding:60px 20px">
             <img src="assets/icons/NotFound.png" alt="">
@@ -392,6 +515,8 @@
         else if (r === "texturas") { viewType("texture"); nav = r; title = "Texturas · Lumina Studio"; }
         else if (r === "mapas") { viewType("map"); nav = r; title = "Mapas · Lumina Studio"; }
         else if (r === "sobre-mi") { viewAbout(); nav = r; title = "Sobre mí · Lumina Studio"; }
+        else if (r === "privacidad") { viewPrivacy(); nav = ""; title = "Política de privacidad · Lumina Studio"; }
+        else if (r === "condiciones") { viewTerms(); nav = ""; title = "Condiciones de uso · Lumina Studio"; }
         else if (r === "p" && bySlug[arg]) { viewProject(arg); nav = TYPES[bySlug[arg].type].route; title = `${bySlug[arg].name} · Lumina Studio`; }
         else { viewNotFound(); nav = ""; }
         document.title = title;

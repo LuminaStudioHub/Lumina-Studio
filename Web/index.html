@@ -2,6 +2,8 @@
 <html lang="es" data-theme="night">
 <head>
     <meta charset="UTF-8">
+    <!-- Consentimiento de cookies: Google Analytics (GTM-K4TVPHGP) solo se carga si el visitante acepta -->
+    <script src="js/consent.js?v=1"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Lumina Studio · Add-ons, texturas y mapas para Minecraft Bedrock</title>
     <meta name="description" content="Lumina Studio: add-ons, paquetes de texturas y mapas para Minecraft Bedrock Edition creados por NicDeLas. Descargas gratuitas.">
@@ -12,9 +14,9 @@
     <link rel="icon" href="assets/img/lumina-logo.jpg">
     <link rel="preload" href="assets/fonts/Minecraft-Seven-v4.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="preload" href="assets/fonts/Minecraft-Ten.otf" as="font" type="font/otf" crossorigin>
-    <link rel="stylesheet" href="css/oreui.css?v=4">
-    <link rel="stylesheet" href="css/main.css?v=4">
-    <link rel="stylesheet" href="css/carousel.css?v=4">
+    <link rel="stylesheet" href="css/oreui.css?v=5">
+    <link rel="stylesheet" href="css/main.css?v=5">
+    <link rel="stylesheet" href="css/carousel.css?v=5">
 </head>
 <body>
     <!-- Fondo -->
@@ -75,6 +77,11 @@
             <button class="btn btn--sm btn--dark" data-open="contact" data-sound="none">Contacto</button>
         </div>
         <small class="footer__legal">© <span id="year"></span> Lumina Studio · <span translate="no">NicDeLas</span> — Contenido no oficial de Minecraft. No aprobado ni asociado con Mojang o Microsoft.</small>
+        <nav class="footer__corner" aria-label="Información legal">
+            <a href="#/privacidad">Política de privacidad</a><span aria-hidden="true">·</span>
+            <a href="#/condiciones">Condiciones de uso</a><span aria-hidden="true">·</span>
+            <button type="button" data-cookies>Cookies</button>
+        </nav>
     </footer>
 
     <!-- Ajustes -->
@@ -152,6 +159,6 @@
     <script src="js/projects-data.js?v=4"></script>
     <script src="js/sound.js?v=4"></script>
     <script src="js/carousel.js?v=4"></script>
-    <script src="js/app.js?v=4"></script>
+    <script src="js/app.js?v=5"></script>
 </body>
 </html>
