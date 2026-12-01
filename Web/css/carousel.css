@@ -1,0 +1,100 @@
+/* Lumina Studio — carrusel de imágenes (js/carousel.js) */
+
+.lcar { position: relative; outline: none; }
+.lcar:focus-visible .lcar__stage { border-color: var(--lumina); }
+
+.lcar__stage {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 2px solid var(--gray-100);
+    /* fondo de “tablero” sutil para imágenes con transparencia */
+    background:
+        conic-gradient(rgba(255,255,255,.035) 25%, transparent 0 50%, rgba(255,255,255,.035) 0 75%, transparent 0) 0 0 / 24px 24px,
+        #08080D;
+    touch-action: pan-y;
+}
+.lcar__img {
+    width: 100%; height: 100%;
+    object-fit: contain;
+    display: block;
+    cursor: zoom-in;
+    user-select: none;
+}
+.lcar__img.is-in { animation: lcarIn .22s ease-out; }
+@keyframes lcarIn { from { opacity: .2; transform: scale(.985); } }
+
+.lcar__nav { position: absolute; top: 50%; margin-top: -22px; opacity: .92; }
+.lcar__nav--prev { left: 12px; }
+.lcar__nav--next { right: 12px; }
+.lcar__nav:active { margin-top: -18px; }
+
+.lcar__count {
+    position: absolute; left: 10px; bottom: 8px;
+    padding: 2px 8px;
+    background: rgba(0,0,0,.72);
+    font-size: 14px;
+}
+.lcar__zoom {
+    position: absolute; right: 8px; bottom: 8px;
+    width: 30px; height: 30px;
+    border: 2px solid var(--gray-100);
+    background: rgba(0,0,0,.72);
+    color: #fff; font-size: 16px; line-height: 1;
+    cursor: pointer;
+}
+.lcar__zoom:hover { background: var(--gray-70); }
+
+/* Indicadores: cuadraditos (≤12) o barra segmentada (muchas imágenes) */
+.lcar__dots { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.lcar__dot {
+    width: 14px; height: 14px; padding: 0;
+    border: 2px solid var(--gray-100);
+    background: var(--gray-60);
+    box-shadow: inset 1px 1px rgba(255,255,255,.25);
+    cursor: pointer;
+}
+.lcar__dot:hover { background: var(--gray-40); }
+.lcar__dot[aria-selected="true"] { background: var(--lumina); box-shadow: 0 0 8px rgba(255,226,122,.6); }
+.lcar__bar {
+    height: 10px; margin-top: 12px;
+    border: 2px solid var(--gray-100);
+    background:
+        repeating-linear-gradient(90deg, transparent 0 22px, rgba(0,0,0,.5) 22px 24px),
+        var(--gray-80);
+}
+.lcar__fill { display: block; height: 100%; background: linear-gradient(90deg, var(--green-50), var(--green-30)); transition: width .2s; }
+
+/* Miniaturas (carrusel destacado) */
+.lcar__thumbs {
+    display: flex; gap: 10px;
+    margin-top: 12px; padding-bottom: 6px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+}
+.lcar__thumb {
+    flex: 0 0 150px; aspect-ratio: 16 / 9;
+    padding: 0;
+    border: 2px solid var(--gray-100);
+    background: #000;
+    cursor: pointer;
+    scroll-snap-align: center;
+    opacity: .6;
+    transition: opacity .15s, border-color .15s;
+}
+.lcar__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lcar__thumb:hover { opacity: .9; }
+.lcar__thumb[aria-selected="true"] { opacity: 1; border-color: var(--lumina); }
+
+/* Variante dentro de la descripción */
+.desc .lcar--inline { margin: 16px auto 22px; max-width: 860px; }
+.desc .lcar img.lcar__img, .desc .lcar__nav img { border: 0; margin: 0; background: none; }
+.desc .lcar__nav img { width: 16px; height: 16px; }
+
+.lcar--single .lcar__nav, .lcar--single .lcar__dots { display: none; }
+.lcar--thumbs .lcar__dots, .lcar--thumbs .lcar__bar { display: none; }
+
+@media (max-width: 640px) {
+    .lcar__nav { --h: 38px; width: 40px; margin-top: -19px; }
+    .lcar__thumb { flex-basis: 110px; }
+}

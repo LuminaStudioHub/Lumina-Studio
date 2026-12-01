@@ -1,0 +1,232 @@
+/*
+ * Lumina Studio — base OreUI
+ * Colores, tipografías y botones adaptados de OreUI (© 2023 Spectrollay, licencia MIT, ver LICENSE-OreUI.txt)
+ */
+
+/* ---------- Tipografías ---------- */
+@font-face {
+    font-family: "Minecraft Ten";
+    src: url("../assets/fonts/Minecraft-Ten.otf") format("opentype");
+    font-display: swap;
+}
+@font-face {
+    font-family: "Minecraft Seven";
+    src: url("../assets/fonts/Minecraft-Seven-v4.ttf") format("truetype");
+    font-display: swap;
+}
+@font-face {
+    font-family: "Minecraft Five Bold";
+    src: url("../assets/fonts/Minecraft-Five-Bold.otf") format("opentype");
+    font-display: swap;
+}
+
+/* ---------- Variables ---------- */
+:root {
+    --font-title: "Minecraft Ten", "Minecraft Seven", system-ui, sans-serif;
+    --font-body: "Minecraft Seven", system-ui, sans-serif;
+    --font-bold: "Minecraft Five Bold", "Minecraft Seven", system-ui, sans-serif;
+
+    /* Neutros OreUI */
+    --gray-10: #F4F6F9;
+    --gray-20: #E6E8EB;
+    --gray-30: #D0D1D4;
+    --gray-40: #B1B2B5;
+    --gray-50: #8C8D90;
+    --gray-60: #58585A;
+    --gray-70: #48494A;
+    --gray-80: #313233;
+    --gray-90: #242425;
+    --gray-100: #1E1E1F;
+
+    /* Verde (primario) */
+    --green-10: #A0E081;
+    --green-30: #6CC349;
+    --green-50: #3C8527;
+    --green-60: #2A641C;
+    --green-70: #1D4D13;
+
+    /* Rojo (destructivo) */
+    --red-10: #F46D6D;
+    --red-50: #CA3636;
+    --red-60: #C02D2D;
+    --red-80: #AD1D1D;
+
+    /* Acentos */
+    --blue-10: #8CB3FF;
+    --blue-20: #2E6BE5;
+    --yellow-10: #FFE866;
+    --orange-10: #FFB366;
+    --purple-10: #AC90F3;
+    --purple-50: #7345E5;
+    --aqua-10: #7FF2D0;
+    --aqua-30: #47E5BC;
+    --aqua-60: #1E9E80;
+    --pink-10: #F7A8D8;
+
+    /* Lumina: dorado de la estrella */
+    --lumina: #FFE27A;
+
+    --panel-bg: rgba(14, 14, 18, 0.86);
+    --panel-bg-soft: rgba(14, 14, 18, 0.7);
+    --header-h: 76px;
+}
+
+/* ---------- Botones OreUI ---------- */
+.btn {
+    --h: 44px;
+    --face: var(--gray-30);
+    --face-hover: var(--gray-40);
+    --face-pressed: var(--gray-40);
+    --shadow: var(--gray-60);
+    --text: var(--gray-100);
+    --spec-a: rgba(255, 255, 255, 0.6);
+    --spec-b: rgba(255, 255, 255, 0.4);
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: var(--h);
+    min-width: 44px;
+    padding: 0 18px 6px;
+    margin-bottom: 0;
+    border: 2px solid var(--gray-100);
+    background: var(--face);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow:
+        inset 0 -4px var(--shadow),
+        inset 3px 3px var(--spec-a),
+        inset -3px -7px var(--spec-b);
+    transition: background-color .08s, transform .05s;
+    user-select: none;
+}
+.btn:hover { background: var(--face-hover); }
+.btn:active, .btn.is-pressed {
+    transform: translateY(4px);
+    height: calc(var(--h) - 4px);
+    margin-bottom: 4px;
+    padding-bottom: 2px;
+    background: var(--face-pressed);
+    box-shadow: inset 3px 3px var(--spec-a), inset -3px -3px var(--spec-b);
+}
+.btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.btn img { width: 16px; height: 16px; image-rendering: pixelated; }
+
+.btn--green {
+    --face: var(--green-50); --face-hover: var(--green-60); --face-pressed: var(--green-70);
+    --shadow: var(--green-70); --text: #fff;
+    --spec-a: rgba(255,255,255,.2); --spec-b: rgba(255,255,255,.1);
+    font-family: var(--font-title); letter-spacing: .5px;
+}
+.btn--red {
+    --face: var(--red-50); --face-hover: var(--red-60); --face-pressed: var(--red-80);
+    --shadow: var(--red-80); --text: #fff;
+    --spec-a: rgba(255,255,255,.2); --spec-b: rgba(255,255,255,.1);
+    font-family: var(--font-title); letter-spacing: .5px;
+}
+.btn--aqua {
+    --face: var(--aqua-30); --face-hover: #3BD3AB; --face-pressed: #2FC09A;
+    --shadow: var(--aqua-60); --text: #0E3B30;
+    --spec-a: rgba(255,255,255,.45); --spec-b: rgba(255,255,255,.2);
+    font-family: var(--font-title); letter-spacing: .5px;
+}
+.btn--gold {
+    --face: #F2C94C; --face-hover: #E5B934; --face-pressed: #D4A722;
+    --shadow: #9C7414; --text: #2B1D00;
+    --spec-a: rgba(255,255,255,.5); --spec-b: rgba(255,255,255,.22);
+    font-family: var(--font-title); letter-spacing: .5px;
+}
+.btn--dark {
+    --face: var(--gray-70); --face-hover: var(--gray-60); --face-pressed: var(--gray-80);
+    --shadow: var(--gray-90); --text: #fff;
+    --spec-a: rgba(255,255,255,.2); --spec-b: rgba(255,255,255,.08);
+}
+.btn--icon { padding: 0 0 6px; width: 48px; }
+.btn--sm { --h: 36px; font-size: 14px; padding: 0 12px 5px; }
+.btn--lg { --h: 56px; font-size: 20px; padding: 0 28px 8px; }
+.btn--block { width: 100%; }
+.btn[aria-current="page"] {
+    --face: var(--green-50); --face-hover: var(--green-60); --face-pressed: var(--green-70);
+    --shadow: var(--green-70); --text: #fff;
+    --spec-a: rgba(255,255,255,.2); --spec-b: rgba(255,255,255,.1);
+    font-family: var(--font-title);
+}
+
+/* ---------- Etiquetas (tags) ---------- */
+.tag {
+    display: inline-block;
+    padding: 2px 6px 3px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.2;
+    color: #1E1E1F;
+    background: var(--gray-30);
+    white-space: nowrap;
+}
+.tag--addon, .tag--utilidad, .tag--herramientas { background: var(--blue-10); }
+.tag--texture, .tag--tematico, .tag--x16, .tag--medieval { background: var(--purple-10); }
+.tag--map, .tag--skyblock, .tag--aventura { background: var(--orange-10); }
+.tag--supervivencia, .tag--reto { background: var(--yellow-10); }
+.tag--construccion, .tag--vanilla { background: var(--green-10); }
+.tag--multijugador { background: var(--aqua-10); }
+.tag--diversion, .tag--fantasia { background: var(--pink-10); }
+.tag--criaturas, .tag--recetas { background: var(--red-10); }
+.tag--author { background: #C59BFF; }
+.tag--new { background: var(--blue-20); color: #fff; }
+
+/* ---------- Panel ---------- */
+.panel {
+    background: var(--panel-bg);
+    border: 2px solid var(--gray-90);
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.06);
+}
+
+/* ---------- Campo de texto ---------- */
+.field {
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--gray-60);
+    border: 2px solid var(--gray-100);
+    box-shadow: inset 2px 2px 0 rgba(0,0,0,.35);
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 16px;
+    outline: none;
+}
+.field::placeholder { color: var(--gray-40); }
+.field:focus { border-color: #fff; }
+textarea.field { min-height: 140px; resize: vertical; line-height: 1.5; }
+
+/* ---------- Interruptor OreUI ---------- */
+.switch {
+    position: relative;
+    width: 60px; height: 30px;
+    flex: none;
+    border: 2px solid var(--gray-100);
+    background: var(--gray-80);
+    cursor: pointer;
+    padding: 0;
+}
+.switch::after {
+    content: "";
+    position: absolute; top: 0; left: 0;
+    width: 26px; height: 26px;
+    background: var(--gray-30);
+    box-shadow: inset 0 -3px var(--gray-60), inset 2px 2px rgba(255,255,255,.6);
+    transition: left .12s;
+}
+.switch[aria-checked="true"] { background: var(--green-50); }
+.switch[aria-checked="true"]::after { left: 30px; }
+
+/* ---------- Barra de desplazamiento ---------- */
+* { scrollbar-width: thin; scrollbar-color: var(--gray-60) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--gray-60); border: 2px solid var(--gray-90); }
+::-webkit-scrollbar-track { background: transparent; }

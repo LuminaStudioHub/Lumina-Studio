@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="night">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lumina Studio · Add-ons, texturas y mapas para Minecraft Bedrock</title>
+    <meta name="description" content="Lumina Studio: add-ons, paquetes de texturas y mapas para Minecraft Bedrock Edition creados por NicDeLas. Descargas gratuitas.">
+    <meta name="theme-color" content="#48494A">
+    <meta property="og:title" content="Lumina Studio">
+    <meta property="og:description" content="Add-ons, texturas y mapas para Minecraft Bedrock creados por NicDeLas.">
+    <meta property="og:image" content="assets/img/lumina-logo.jpg">
+    <link rel="icon" href="assets/img/lumina-logo.jpg">
+    <link rel="preload" href="assets/fonts/Minecraft-Seven-v4.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="assets/fonts/Minecraft-Ten.otf" as="font" type="font/otf" crossorigin>
+    <link rel="stylesheet" href="css/oreui.css?v=4">
+    <link rel="stylesheet" href="css/main.css?v=4">
+    <link rel="stylesheet" href="css/carousel.css?v=4">
+</head>
+<body>
+    <!-- Fondo -->
+    <!-- Fondo: cielo violeta con auroras, rejilla de bloques, motas de luz y horizonte pixelado -->
+    <div class="sky" aria-hidden="true">
+        <div class="sky__aurora"></div>
+        <div class="sky__grid"></div>
+        <canvas id="sky"></canvas>
+    </div>
+
+    <!-- Barra superior -->
+    <header class="topbar">
+        <a class="topbar__logo" href="#/" data-sound="click" aria-label="Lumina Studio, inicio" translate="no">
+            <img src="assets/img/lumina-logo.jpg" alt="">
+            <span class="topbar__brand">LUMINA<small>STUDIO</small></span>
+        </a>
+        <nav class="topbar__nav" id="mainNav" aria-label="Principal">
+            <a class="btn" href="#/" data-route="home">Inicio</a>
+            <a class="btn" href="#/addons" data-route="addons">Add-Ons</a>
+            <a class="btn" href="#/texturas" data-route="texturas">Texturas</a>
+            <a class="btn" href="#/mapas" data-route="mapas">Mapas</a>
+            <a class="btn" href="#/sobre-mi" data-route="sobre-mi">Sobre mí</a>
+        </nav>
+        <div class="topbar__actions">
+            <button class="btn btn--gold topbar__contact" data-open="contact" data-sound="none">
+                <svg class="icon-svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 3h14v10H1zM3 5v6h10V5L8 8.5z"/></svg>
+                <span>CONTACTO</span>
+            </button>
+            <button class="btn btn--icon topbar__menu" id="menuBtn" aria-label="Menú" aria-expanded="false" aria-controls="mainNav">
+                <svg class="icon-svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="#1E1E1F" d="M2 3h12v2H2zM2 7h12v2H2zM2 11h12v2H2z"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <main id="app" class="page" tabindex="-1"></main>
+
+    <!-- Controles flotantes (esquina inferior derecha) -->
+    <div class="dock" role="toolbar" aria-label="Controles">
+        <button class="btn btn--icon btn--dark dock__top" id="topBtn" aria-label="Bajar" title="Bajar">
+            <img src="assets/icons/arrowDown_white.png" alt="">
+        </button>
+        <button class="btn btn--icon btn--dark" id="soundBtn" aria-label="Activar o silenciar sonidos" title="Sonido">
+            <svg class="icon-svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="#fff" d="M2 6h3l4-3v10L5 10H2z"/><path id="soundWaves" fill="#fff" d="M11 5h1v6h-1zM13 3h1v10h-1z"/><path id="soundMute" fill="#F46D6D" d="M10 5l1-1 4 4-1 1zM10 11l4-4 1 1-4 4z" style="display:none"/></svg>
+        </button>
+        <button class="btn btn--icon btn--dark" id="settingsBtn" aria-label="Ajustes" aria-expanded="false" aria-controls="settings" title="Ajustes">
+            <svg class="icon-svg" viewBox="0 0 16 16" aria-hidden="true"><path fill="#fff" d="M2 3h7v2H2zM12 3h2v2h-2zM9 2h3v4H9zM2 11h2v2H2zM7 11h7v2H7zM4 10h3v4H4zM2 7h9v2H2zM11 6h3v4h-3z"/></svg>
+        </button>
+    </div>
+
+    <footer class="footer">
+        <div class="footer__brand" translate="no">
+            <img src="assets/img/lumina-logo.jpg" alt="">
+            <span>LUMINA STUDIO</span>
+        </div>
+        <div class="footer__links">
+            <a class="btn btn--sm btn--dark" href="#/sobre-mi">Sobre mí</a>
+            <a class="btn btn--sm btn--dark" href="https://www.curseforge.com/members/nicdelas/projects" target="_blank" rel="noopener">CurseForge</a>
+            <button class="btn btn--sm btn--dark" data-open="contact" data-sound="none">Contacto</button>
+        </div>
+        <small class="footer__legal">© <span id="year"></span> Lumina Studio · <span translate="no">NicDeLas</span> — Contenido no oficial de Minecraft. No aprobado ni asociado con Mojang o Microsoft.</small>
+    </footer>
+
+    <!-- Ajustes -->
+    <div class="overlay" id="overlay"></div>
+    <section class="drawer" id="settings" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+        <div class="modal__head">
+            <h2 id="settingsTitle">AJUSTES</h2>
+            <button class="btn btn--icon btn--sm" data-close aria-label="Cerrar"><img src="assets/icons/cross.png" alt=""></button>
+        </div>
+        <div class="modal__body">
+            <div role="radiogroup" aria-label="Tema del cielo">
+                <button class="opt" role="radio" data-theme-opt="system">
+                    <span class="opt__diamond"></span><span class="opt__preview opt__preview--system"></span>
+                    <span><b>Sistema</b><small>Usar preferencia del navegador</small></span>
+                </button>
+                <button class="opt" role="radio" data-theme-opt="day">
+                    <span class="opt__diamond"></span><span class="opt__preview opt__preview--day"></span>
+                    <span><b>Día</b><small>Cielos luminosos de Minecraft</small></span>
+                </button>
+                <button class="opt" role="radio" data-theme-opt="night">
+                    <span class="opt__diamond"></span><span class="opt__preview opt__preview--night"></span>
+                    <span><b>Noche</b><small>Un cielo lleno de estrellas</small></span>
+                </button>
+            </div>
+            <div class="drawer__sep"></div>
+            <div class="setting-row">
+                <span>Sonidos de la interfaz</span>
+                <button class="switch" role="switch" id="soundSwitch" aria-checked="true" aria-label="Sonidos de la interfaz"></button>
+            </div>
+            <div class="setting-row">
+                <label for="volume">Volumen</label>
+                <input type="range" id="volume" min="0" max="100" step="5" value="60">
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section class="modal" id="contact" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+        <div class="modal__head">
+            <h2 id="contactTitle">CONTACTO</h2>
+            <button class="btn btn--icon btn--sm" data-close aria-label="Cerrar"><img src="assets/icons/cross.png" alt=""></button>
+        </div>
+        <form class="modal__body" id="contactForm" novalidate>
+            <p class="modal__hint">¿Una idea, un bug o una colaboración? Escríbeme y te responderé lo antes posible.</p>
+            <label>Tu nombre
+                <input class="field" name="name" required maxlength="80" autocomplete="name" placeholder="Steve">
+            </label>
+            <label>Tu correo (para responderte)
+                <input class="field" name="email" type="email" required maxlength="120" autocomplete="email" placeholder="steve@ejemplo.com">
+            </label>
+            <label>Asunto
+                <input class="field" name="subject" required maxlength="120" placeholder="Sobre tu add-on…">
+            </label>
+            <label>Mensaje
+                <textarea class="field" name="message" required maxlength="4000" placeholder="Escribe tu mensaje…"></textarea>
+            </label>
+            <input type="text" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+            <button class="btn btn--green btn--lg btn--block" type="submit" data-sound="none">ENVIAR MENSAJE</button>
+        </form>
+    </section>
+
+    <!-- Visor de imágenes -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visor de imágenes">
+        <img alt="">
+        <button class="btn btn--icon lightbox__close" data-lb="close" aria-label="Cerrar"><img src="assets/icons/cross.png" alt=""></button>
+        <button class="btn btn--icon lightbox__prev" data-lb="prev" aria-label="Anterior"><img src="assets/icons/arrowLeft.png" alt=""></button>
+        <button class="btn btn--icon lightbox__next" data-lb="next" aria-label="Siguiente"><img src="assets/icons/arrowRight.png" alt=""></button>
+        <span class="lightbox__count"></span>
+    </div>
+
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+
+    <noscript><p style="padding:20px;text-align:center">Activa JavaScript para ver los proyectos de Lumina Studio.</p></noscript>
+
+    <script src="js/projects-data.js?v=4"></script>
+    <script src="js/sound.js?v=4"></script>
+    <script src="js/carousel.js?v=4"></script>
+    <script src="js/app.js?v=4"></script>
+</body>
+</html>
